@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Combs Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Barlow+Condensed:wght@300;400;500;600;700;800&family=Barlow:wght@300;400;500&display=swap">
+
+<style>
+/* ─────────────────────────────────────
+   TOKENS
+───────────────────────────────────── */
+:root {
+  --bg:         #0B0A09;
+  --bg-card:    #141210;
+  --bg-lift:    #1E1B18;
+  --ink:        #EDE9E3;
+  --ink-mid:    #9B958D;
+  --ink-soft:   #5A5551;
+  --gold:       #C9A85C;
+  --gold-dim:   rgba(201,168,92,0.18);
+  --gold-line:  rgba(201,168,92,0.5);
+  --rule:       #232019;
+  --rule-hi:    #302D29;
+}
+
+/* ─────────────────────────────────────
+   BASE
+───────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Barlow', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Grain texture overlay */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 998;
+  width: 100%; height: 100%;
+  overflow: hidden;
+}
+.grain svg { width: 100%; height: 100%; }
+
+/* ─────────────────────────────────────
+   LAYOUT
+───────────────────────────────────── */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
+hr.rule { border: none; border-top: 1px solid var(--rule); }
+
+/* ─────────────────────────────────────
+   NAV
+───────────────────────────────────── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  padding: 22px 0;
+  background: rgba(11,10,9,0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule);
+}
+nav .inner {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo svg { height: 30px; width: auto; color: var(--ink); }
+.nav-links { display: flex; gap: 40px; list-style: none; }
+.nav-links a {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px; font-weight: 500;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-soft); text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+/* ─────────────────────────────────────
+   HERO
+───────────────────────────────────── */
+.hero {
+  min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 120px 0 80px;
+  position: relative;
+}
+
+.hero-barcode {
+  margin-bottom: 0;
+}
+.hero-barcode svg {
+  width: 100%;
+  max-width: 820px;
+  color: var(--ink);
+}
+
+.gold-bar {
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold) 0%, transparent 100%);
+  max-width: 820px;
+  margin: 28px 0 40px;
+}
+
+.hero-tagline {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(28px, 3.5vw, 46px);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--ink-mid);
+  max-width: 640px;
+  margin-bottom: 56px;
+  letter-spacing: 0.01em;
+}
+.hero-tagline strong {
+  font-weight: 400;
+  font-style: normal;
+  color: var(--ink);
+}
+
+.hero-bottom {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  max-width: 820px;
+  gap: 32px;
+}
+.hero-desc {
+  font-size: 15px; font-weight: 300; line-height: 1.8;
+  color: var(--ink-soft); max-width: 380px;
+}
+.hero-cta {
+  display: inline-block; flex-shrink: 0;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--bg); background: var(--gold);
+  padding: 14px 28px; text-decoration: none;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+.hero-cta:hover { opacity: 0.82; }
+
+.scroll-hint {
+  position: absolute; bottom: 36px; left: 48px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 500;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--ink-soft);
+  display: flex; align-items: center; gap: 16px;
+}
+.scroll-hint::before {
+  content: '';
+  display: block; width: 40px; height: 1px;
+  background: var(--ink-soft);
+}
+
+/* ─────────────────────────────────────
+   TICKER
+───────────────────────────────────── */
+.ticker {
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 12px 0;
+  overflow: hidden;
+  background: var(--bg-card);
+}
+.ticker-track {
+  display: flex; gap: 0; white-space: nowrap;
+  animation: ticker 28s linear infinite;
+}
+.ticker-item {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--ink-soft); padding: 0 32px;
+  flex-shrink: 0;
+}
+.ticker-item .dot { color: var(--gold); margin-left: 32px; }
+@keyframes ticker { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+@media (prefers-reduced-motion:reduce) { .ticker-track { animation:none; } }
+
+/* ─────────────────────────────────────
+   SECTION SHARED
+───────────────────────────────────── */
+.label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--gold);
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 64px; align-items: start;
+}
+
+/* ─────────────────────────────────────
+   PORTFOLIO — OPAL BEAUTY
+───────────────────────────────────── */
+.portfolio { padding: 100px 0; }
+
+.portfolio > .container > .label { margin-bottom: 48px; display: block; }
+
+.opal-card {
+  background: var(--bg-card);
+  border: 1px solid var(--rule-hi);
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  min-height: 480px;
+  overflow: hidden;
+  position: relative;
+  transition: border-color 0.4s;
+}
+.opal-card:hover { border-color: rgba(201,168,92,0.28); }
+
+.opal-content {
+  padding: 64px 56px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  position: relative; z-index: 1;
+}
+
+.opal-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--ink-soft); margin-bottom: 28px;
+}
+
+.opal-name {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(48px, 6vw, 84px);
+  font-weight: 300; line-height: 0.9;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.opal-sub {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 18px; font-weight: 300; font-style: italic;
+  color: var(--gold); margin-bottom: 36px;
+}
+
+.opal-desc {
+  font-size: 14px; font-weight: 300; line-height: 1.8;
+  color: var(--ink-soft); max-width: 400px;
+  margin-bottom: 40px;
+}
+
+.opal-tags {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 40px;
+}
+.opal-tag {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--ink-soft);
+  border: 1px solid var(--rule-hi);
+  padding: 5px 12px;
+}
+
+.opal-link {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); text-decoration: none;
+  transition: opacity 0.2s;
+}
+.opal-link:hover { opacity: 0.7; }
+.opal-link::after {
+  content: '→';
+  font-family: 'Barlow', sans-serif;
+  font-weight: 300; font-size: 16px;
+  letter-spacing: 0;
+}
+
+/* Right panel — decorative cosmetic illustration */
+.opal-visual {
+  background: linear-gradient(135deg, #1A1714 0%, #0F0D0C 100%);
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.opal-visual::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 60% 40%, rgba(201,168,92,0.08) 0%, transparent 70%);
+}
+
+/* ─────────────────────────────────────
+   ABOUT
+───────────────────────────────────── */
+.about { padding: 100px 0; }
+
+.about-body h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 300; line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--ink); text-wrap: balance;
+  margin-bottom: 32px;
+}
+.about-body p {
+  font-size: 15px; font-weight: 300; line-height: 1.85;
+  color: var(--ink-mid); max-width: 600px;
+}
+.about-body p + p { margin-top: 16px; }
+
+/* ─────────────────────────────────────
+   SERVICES
+───────────────────────────────────── */
+.services { padding: 0 0 100px; }
+
+.services-head {
+  margin-bottom: 40px;
+}
+.services-head h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(36px, 4vw, 52px);
+  font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.01em; color: var(--ink);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--rule-hi);
+}
+.service-card {
+  padding: 44px 36px;
+  border-right: 1px solid var(--rule-hi);
+  transition: background 0.25s;
+}
+.service-card:last-child { border-right: none; }
+.service-card:hover { background: var(--bg-lift); }
+
+.service-accent {
+  width: 24px; height: 2px;
+  background: var(--gold);
+  margin-bottom: 28px;
+}
+.service-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  line-height: 1.1; color: var(--ink); margin-bottom: 16px;
+}
+.service-desc {
+  font-size: 13px; font-weight: 300; line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+/* ─────────────────────────────────────
+   STATS
+───────────────────────────────────── */
+.stats {
+  padding: 64px 0;
+  background: var(--bg-card);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.stats-inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-left: 1px solid var(--rule-hi);
+}
+.stat {
+  padding: 0 40px;
+  border-right: 1px solid var(--rule-hi);
+}
+.stat-num {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 52px; font-weight: 300;
+  letter-spacing: -0.02em; color: var(--ink);
+  line-height: 1; margin-bottom: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.stat-label {
+  font-size: 11px; font-weight: 400;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ─────────────────────────────────────
+   LEGAL / CONTACT
+───────────────────────────────────── */
+.contact { padding: 100px 0 110px; }
+
+.contact-body h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 300; letter-spacing: -0.01em;
+  color: var(--ink); margin-bottom: 48px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px 48px;
+}
+.contact-item dt {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 8px;
+}
+.contact-item dd {
+  font-size: 14px; font-weight: 300; line-height: 1.6;
+  color: var(--ink-mid);
+}
+.contact-item dd a {
+  color: var(--ink-mid); text-decoration: none;
+  border-bottom: 1px solid var(--rule-hi);
+  transition: color 0.15s, border-color 0.15s;
+}
+.contact-item dd a:hover { color: var(--gold); border-color: var(--gold-line); }
+
+/* ─────────────────────────────────────
+   FOOTER
+───────────────────────────────────── */
+footer { padding: 24px 0; border-top: 1px solid var(--rule); }
+footer .container {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 8px;
+}
+.footer-copy, .footer-reg {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ─────────────────────────────────────
+   HERO CANVAS
+───────────────────────────────────── */
+#hero-canvas {
+  position: absolute;
+  inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 0;
+  opacity: 0.85;
+}
+.hero > .container { position: relative; z-index: 1; }
+
+/* Radial vignette on hero */
+.hero::before {
+  content: '';
+  position: absolute; inset: 0; z-index: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 80%, rgba(201,168,92,0.055) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* CTA magnetic wrapper */
+.hero-cta {
+  transition: transform 0.15s ease, opacity 0.2s;
+}
+
+/* ─────────────────────────────────────
+   FADE IN
+───────────────────────────────────── */
+.fade-up {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* ─────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────── */
+@media (max-width: 900px) {
+  .container { padding: 0 24px; }
+  .two-col { grid-template-columns: 1fr; gap: 20px; }
+  .opal-card { grid-template-columns: 1fr; }
+  .opal-visual { height: 240px; }
+  .hero-bottom { flex-direction: column; align-items: flex-start; }
+  .services-grid { grid-template-columns: 1fr; }
+  .service-card { border-right: none; border-bottom: 1px solid var(--rule-hi); }
+  .service-card:last-child { border-bottom: none; }
+  .stats-inner { grid-template-columns: 1fr 1fr; }
+  .stat { padding: 24px; border-bottom: 1px solid var(--rule-hi); }
+  .contact-grid { grid-template-columns: 1fr 1fr; }
+  .nav-links { display: none; }
+  .footer-reg { display: none; }
+  .scroll-hint { display: none; }
+}
+@media (max-width: 560px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .stats-inner { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-up { opacity:1; transform:none; transition:none; }
+  .ticker-track { animation:none; }
+}
+</style>
+
+<!-- Grain overlay -->
+<div class="grain" aria-hidden="true">
+  <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+    <filter id="noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="4" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#noise)" opacity="0.038"/>
+  </svg>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="container inner">
+    <a class="nav-logo" href="#" aria-label="Combs Agency">
+      <svg viewBox="0 0 260 42" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="0"   y="0" width="4"  height="30"/>
+        <rect x="8"   y="0" width="2"  height="30"/>
+        <rect x="13"  y="0" width="2"  height="30"/>
+        <rect x="18"  y="0" width="1"  height="30"/>
+        <rect x="22"  y="0" width="5"  height="30"/>
+        <rect x="30"  y="0" width="10" height="30"/>
+        <rect x="43"  y="0" width="10" height="30"/>
+        <rect x="56"  y="0" width="9"  height="30"/>
+        <rect x="68"  y="0" width="3"  height="30"/>
+        <rect x="74"  y="0" width="7"  height="30"/>
+        <rect x="84"  y="0" width="3"  height="30"/>
+        <rect x="90"  y="0" width="8"  height="30"/>
+        <rect x="102" y="0" width="5"  height="30"/>
+        <rect x="110" y="0" width="2"  height="30"/>
+        <rect x="114" y="0" width="2"  height="30"/>
+        <rect x="118" y="0" width="2"  height="30"/>
+        <rect x="124" y="0" width="3"  height="30"/>
+        <rect x="130" y="0" width="7"  height="30"/>
+        <rect x="140" y="0" width="3"  height="30"/>
+        <text x="148" y="28" font-family="'Barlow Condensed',sans-serif" font-weight="700" font-size="11" letter-spacing="2.5">COMBS AGENCY</text>
+      </svg>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="container">
+
+    <div class="hero-barcode" aria-label="Combs Agency">
+      <svg viewBox="0 0 860 110" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="0"   y="0" width="7"  height="86"/>
+        <rect x="13"  y="0" width="4"  height="86"/>
+        <rect x="22"  y="0" width="4"  height="86"/>
+        <rect x="31"  y="0" width="3"  height="86"/>
+        <rect x="39"  y="0" width="13" height="86"/>
+        <rect x="57"  y="0" width="32" height="86"/>
+        <rect x="94"  y="0" width="32" height="86"/>
+        <rect x="131" y="0" width="28" height="86"/>
+        <rect x="165" y="0" width="7"  height="86"/>
+        <rect x="176" y="0" width="21" height="86"/>
+        <rect x="201" y="0" width="7"  height="86"/>
+        <rect x="213" y="0" width="24" height="86"/>
+        <rect x="242" y="0" width="14" height="86"/>
+        <rect x="261" y="0" width="5"  height="86"/>
+        <rect x="268" y="0" width="5"  height="86"/>
+        <rect x="275" y="0" width="5"  height="86"/>
+        <rect x="285" y="0" width="7"  height="86"/>
+        <rect x="295" y="0" width="20" height="86"/>
+        <rect x="319" y="0" width="7"  height="86"/>
+        <rect x="329" y="0" width="7"  height="86"/>
+        <rect x="340" y="0" width="5"  height="86"/>
+        <rect x="347" y="0" width="5"  height="86"/>
+        <rect x="357" y="0" width="15" height="86"/>
+        <rect x="376" y="0" width="6"  height="86"/>
+        <rect x="386" y="0" width="16" height="86"/>
+        <rect x="406" y="0" width="6"  height="86"/>
+        <text x="425" y="80" font-family="'Barlow Condensed',sans-serif" font-weight="700" font-size="46" letter-spacing="5">COMBS AGENCY</text>
+      </svg>
+    </div>
+
+    <div class="gold-bar"></div>
+
+    <p class="hero-tagline">
+      The agency behind the brands that<br>
+      <strong>turn digital into real growth.</strong>
+    </p>
+
+    <div class="hero-bottom">
+      <p class="hero-desc">From e-commerce strategy to customer acquisition — we build, manage and scale ambitious online stores.</p>
+      <a class="hero-cta" href="#contact">Work with us</a>
+    </div>
+  </div>
+  <span class="scroll-hint">Discover</span>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-item">Store Creation<span class="dot">◆</span></span>
+    <span class="ticker-item">Shopify & WooCommerce<span class="dot">◆</span></span>
+    <span class="ticker-item">Meta & TikTok Ads<span class="dot">◆</span></span>
+    <span class="ticker-item">Google Ads<span class="dot">◆</span></span>
+    <span class="ticker-item">Conversion Optimization<span class="dot">◆</span></span>
+    <span class="ticker-item">Operations Management<span class="dot">◆</span></span>
+    <span class="ticker-item">Digital Strategy<span class="dot">◆</span></span>
+    <span class="ticker-item">Store Creation<span class="dot">◆</span></span>
+    <span class="ticker-item">Shopify & WooCommerce<span class="dot">◆</span></span>
+    <span class="ticker-item">Meta & TikTok Ads<span class="dot">◆</span></span>
+    <span class="ticker-item">Google Ads<span class="dot">◆</span></span>
+    <span class="ticker-item">Conversion Optimization<span class="dot">◆</span></span>
+    <span class="ticker-item">Operations Management<span class="dot">◆</span></span>
+    <span class="ticker-item">Digital Strategy<span class="dot">◆</span></span>
+  </div>
+</div>
+
+<!-- PORTFOLIO -->
+<section class="portfolio" id="portfolio">
+  <div class="container">
+    <span class="label fade-up">Portfolio</span>
+
+    <div class="opal-card fade-up" style="transition-delay:0.15s; margin-top: 0;">
+      <!-- Content -->
+      <div class="opal-content">
+        <div>
+          <p class="opal-eyebrow">Client — Beauty & Cosmetics</p>
+          <h2 class="opal-name">Opal<br>Beauty</h2>
+          <p class="opal-sub">The perfect look, in 3 seconds.</p>
+          <p class="opal-desc">Innovative cosmetics brand specializing in precision applicators that democratize professional makeup — stamp eyeliner, eyebrow pen, bio-collagen masks. Combs Agency drives their e-commerce growth and digital customer acquisition.</p>
+          <div class="opal-tags">
+            <span class="opal-tag">E-commerce</span>
+            <span class="opal-tag">Beauty</span>
+            <span class="opal-tag">Acquisition</span>
+            <span class="opal-tag">Shopify</span>
+            <span class="opal-tag">Meta Ads</span>
+          </div>
+        </div>
+        <a class="opal-link" href="https://www.opalbeauty.fr" target="_blank" rel="noopener">
+          Visit opalbeauty.fr
+        </a>
+      </div>
+
+      <!-- Visual panel -->
+      <div class="opal-visual" aria-hidden="true">
+        <svg viewBox="0 0 380 480" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;position:absolute;inset:0;">
+          <!-- Ambient glow -->
+          <radialGradient id="glow" cx="50%" cy="42%" r="50%">
+            <stop offset="0%" stop-color="#C9A85C" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="#C9A85C" stop-opacity="0"/>
+          </radialGradient>
+          <rect width="380" height="480" fill="url(#glow)"/>
+
+          <!-- Abstract geometric — eyeliner stamp shape -->
+          <!-- Main applicator body -->
+          <rect x="164" y="60" width="52" height="200" rx="26" fill="none" stroke="#C9A85C" stroke-width="1.5" opacity="0.6"/>
+          <!-- Cap -->
+          <rect x="172" y="52" width="36" height="28" rx="6" fill="none" stroke="#C9A85C" stroke-width="1" opacity="0.4"/>
+          <!-- Stamp tip -->
+          <path d="M164 260 Q190 285 216 260 L220 290 Q190 310 160 290 Z" fill="none" stroke="#C9A85C" stroke-width="1.2" opacity="0.5"/>
+          <!-- Highlight line on body -->
+          <line x1="180" y1="78" x2="180" y2="248" stroke="#C9A85C" stroke-width="0.5" opacity="0.25"/>
+
+          <!-- Second product — eyebrow pen (offset left) -->
+          <rect x="110" y="120" width="30" height="180" rx="15" fill="none" stroke="#EDE9E3" stroke-width="0.8" opacity="0.2"/>
+          <circle cx="125" cy="115" r="10" fill="none" stroke="#EDE9E3" stroke-width="0.8" opacity="0.2"/>
+
+          <!-- Third product — jar/compact (bottom right) -->
+          <ellipse cx="270" cy="360" rx="44" ry="16" fill="none" stroke="#C9A85C" stroke-width="1" opacity="0.35"/>
+          <rect x="226" y="310" width="88" height="50" rx="6" fill="none" stroke="#C9A85C" stroke-width="1" opacity="0.35"/>
+          <line x1="226" y1="335" x2="314" y2="335" stroke="#C9A85C" stroke-width="0.5" opacity="0.25"/>
+
+          <!-- Brand initial — watermark -->
+          <text x="170" y="430" font-family="'Cormorant Garamond',serif" font-size="72" font-weight="300" fill="#C9A85C" opacity="0.1" letter-spacing="-2">OB</text>
+
+          <!-- Fine grid lines (background texture) -->
+          <line x1="0"   y1="160" x2="380" y2="160" stroke="#C9A85C" stroke-width="0.3" opacity="0.08"/>
+          <line x1="0"   y1="320" x2="380" y2="320" stroke="#C9A85C" stroke-width="0.3" opacity="0.08"/>
+          <line x1="95"  y1="0"   x2="95"  y2="480" stroke="#C9A85C" stroke-width="0.3" opacity="0.08"/>
+          <line x1="285" y1="0"   x2="285" y2="480" stroke="#C9A85C" stroke-width="0.3" opacity="0.08"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="two-col">
+      <div>
+        <span class="label fade-up">Who we are</span>
+      </div>
+      <div class="about-body fade-up" style="transition-delay:0.1s">
+        <h2>An e-commerce agency built to grow ambitious brands</h2>
+        <p>Combs Agency LLC is a specialist e-commerce agency incorporated in August 2024 in the State of New Mexico. We support brands at every stage of their digital journey — store creation and setup, customer acquisition, ad campaign management, and ongoing optimization.</p>
+        <p>Our approach is direct, data-driven, and grounded in real-world expertise. Every decision is made to generate measurable results.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- STATS -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-inner">
+      <div class="stat fade-up">
+        <div class="stat-num">LLC</div>
+        <div class="stat-label">US Legal Entity</div>
+      </div>
+      <div class="stat fade-up" style="transition-delay:0.08s">
+        <div class="stat-num">2024</div>
+        <div class="stat-label">Founded in New Mexico</div>
+      </div>
+      <div class="stat fade-up" style="transition-delay:0.16s">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Acquisition Channels</div>
+      </div>
+      <div class="stat fade-up" style="transition-delay:0.24s">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Performance-Driven</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container" style="padding-top:100px;">
+    <div class="two-col" style="margin-bottom:40px">
+      <span class="label fade-up">What we do</span>
+      <div class="services-head fade-up" style="transition-delay:0.1s"><h2>Our services</h2></div>
+    </div>
+    <div class="services-grid fade-up" style="transition-delay:0.15s">
+      <div class="service-card">
+        <div class="service-accent"></div>
+        <h3 class="service-title">Store Build & Setup</h3>
+        <p class="service-desc">Shopify and WooCommerce store deployment, conversion-optimized from day one.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-accent"></div>
+        <h3 class="service-title">Management & Optimization</h3>
+        <p class="service-desc">Daily monitoring, A/B testing, checkout flow improvements, inventory management and logistics coordination.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-accent"></div>
+        <h3 class="service-title">Paid Ads & Acquisition</h3>
+        <p class="service-desc">Meta, TikTok and Google campaigns driven by performance, with rigorous ROI tracking at every step.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- CONTACT / LEGAL -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="two-col">
+      <span class="label fade-up" style="padding-top:12px">Information & contact</span>
+      <div class="fade-up" style="transition-delay:0.1s">
+        <div class="contact-body">
+          <h2>Let's talk about your project</h2>
+        </div>
+        <dl class="contact-grid">
+          <div class="contact-item">
+            <dt>Email</dt>
+            <dd><a href="mailto:combsagency1@gmail.com">combsagency1@gmail.com</a></dd>
+          </div>
+          <div class="contact-item">
+            <dt>Legal Entity</dt>
+            <dd>Combs Agency LLC<br>Limited Liability Company</dd>
+          </div>
+          <div class="contact-item">
+            <dt>Client Website</dt>
+            <dd><a href="https://www.opalbeauty.fr" target="_blank" rel="noopener">opalbeauty.fr</a></dd>
+          </div>
+          <div class="contact-item">
+            <dt>Registered Address</dt>
+            <dd>1209 Mountain Road PL NE, STE R<br>Albuquerque, NM 87110 — USA</dd>
+          </div>
+          <div class="contact-item">
+            <dt>State of Incorporation</dt>
+            <dd>New Mexico, United States</dd>
+          </div>
+          <div class="contact-item">
+            <dt>Filing Number</dt>
+            <dd>0002490220</dd>
+          </div>
+          <div class="contact-item">
+            <dt>Date of Incorporation</dt>
+            <dd>August 17, 2024</dd>
+          </div>
+          <div class="contact-item">
+            <dt>Business Activity</dt>
+            <dd>E-commerce agency — consulting, store creation and online store management</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <span class="footer-copy">© 2026 Combs Agency LLC — All rights reserved</span>
+    <span class="footer-reg">Filing #0002490220 — New Mexico, USA</span>
+  </div>
+</footer>
+
+<script>
+// ── Intersection fade-up ──
+const fadeObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); fadeObs.unobserve(e.target); } });
+}, { threshold: 0.10 });
+document.querySelectorAll('.fade-up').forEach(el => fadeObs.observe(el));
+
+// ── Hero canvas: floating gold particles ──
+(function(){
+  const canvas = document.getElementById('hero-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [];
+
+  function resize() {
+    W = canvas.width  = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const GOLD = [201, 168, 92];
+  const N = 55;
+  for (let i = 0; i < N; i++) {
+    particles.push({
+      x: Math.random() * 1000,
+      y: Math.random() * 800,
+      r: Math.random() * 1.4 + 0.3,
+      vx: (Math.random() - 0.5) * 0.18,
+      vy: -Math.random() * 0.22 - 0.06,
+      o: Math.random() * 0.35 + 0.05,
+      pulse: Math.random() * Math.PI * 2,
+      pSpeed: Math.random() * 0.008 + 0.004
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const now = performance.now() * 0.001;
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.pulse += p.pSpeed;
+      if (p.y < -4) { p.y = H + 4; p.x = Math.random() * W; }
+      if (p.x < -4) p.x = W + 4;
+      if (p.x > W + 4) p.x = -4;
+      const alpha = p.o * (0.6 + 0.4 * Math.sin(p.pulse));
+      ctx.beginPath();
+      ctx.arc(p.x % W, p.y % H, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${GOLD[0]},${GOLD[1]},${GOLD[2]},${alpha})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) draw();
+})();
+
+// ── Barcode shimmer ──
+(function(){
+  const svg = document.querySelector('.hero-barcode svg');
+  if (!svg) return;
+  // inject shimmer defs
+  const ns = 'http://www.w3.org/2000/svg';
+  const defs = document.createElementNS(ns, 'defs');
+  defs.innerHTML = `
+    <linearGradient id="shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="white" stop-opacity="0"/>
+      <stop offset="45%"  stop-color="white" stop-opacity="0"/>
+      <stop offset="50%"  stop-color="white" stop-opacity="0.18"/>
+      <stop offset="55%"  stop-color="white" stop-opacity="0"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+      <animateTransform attributeName="gradientTransform" type="translate"
+        values="-1 0; 2 0" dur="3.2s" repeatCount="indefinite"/>
+    </linearGradient>`;
+  svg.insertBefore(defs, svg.firstChild);
+  const overlay = document.createElementNS(ns, 'rect');
+  overlay.setAttribute('width', '100%'); overlay.setAttribute('height', '100%');
+  overlay.setAttribute('fill', 'url(#shimmer)');
+  overlay.style.mixBlendMode = 'screen';
+  svg.appendChild(overlay);
+})();
+
+// ── Animated stat counters ──
+(function(){
+  const targets = { '2024': 2024, '100': 100 };
+  const statNums = document.querySelectorAll('.stat-num');
+  const countObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const raw = el.textContent.trim();
+      const numMatch = raw.match(/^(\d+)/);
+      if (!numMatch) return;
+      const target = parseInt(numMatch[1]);
+      const suffix = raw.slice(numMatch[1].length);
+      let start = null;
+      const dur = 1200;
+      function step(ts) {
+        if (!start) start = ts;
+        const prog = Math.min((ts - start) / dur, 1);
+        const ease = 1 - Math.pow(1 - prog, 3);
+        el.textContent = Math.floor(ease * target) + suffix;
+        if (prog < 1) requestAnimationFrame(step);
+      }
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(step);
+      countObs.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  statNums.forEach(el => countObs.observe(el));
+})();
+
+// ── Magnetic CTA ──
+(function(){
+  const btn = document.querySelector('.hero-cta');
+  if (!btn) return;
+  btn.addEventListener('mousemove', e => {
+    const r = btn.getBoundingClientRect();
+    const x = e.clientX - r.left - r.width  / 2;
+    const y = e.clientY - r.top  - r.height / 2;
+    btn.style.transform = `translate(${x * 0.22}px, ${y * 0.22}px)`;
+  });
+  btn.addEventListener('mouseleave', () => {
+    btn.style.transform = '';
+    btn.style.transition = 'transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94)';
+    setTimeout(() => btn.style.transition = '', 400);
+  });
+})();
+
+// ── Opal card parallax glow on mouse ──
+(function(){
+  const card = document.querySelector('.opal-card');
+  const visual = document.querySelector('.opal-visual');
+  if (!card || !visual) return;
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width  - 0.5) * 2;
+    const y = ((e.clientY - r.top)  / r.height - 0.5) * 2;
+    visual.style.background = `radial-gradient(ellipse at ${60 + x*20}% ${40 + y*20}%, rgba(201,168,92,0.13) 0%, transparent 65%), linear-gradient(135deg,#1A1714 0%,#0F0D0C 100%)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    visual.style.background = '';
+  });
+})();
+</script>
+
+
+</html>
